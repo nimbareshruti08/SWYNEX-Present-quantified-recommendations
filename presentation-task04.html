@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Swynex Task 04 — Quantified Recommendations Presentation</title>
+<style>
+  :root { --navy:#1B365D; --blue:#2B6CB0; --light:#EBF2FA; --bg:#0F172A; --card:#FFFFFF; --text:#1E293B; --muted:#64748B; --border:#CBD5E1; --green:#166534; --green-bg:#DCFCE7; }
+  * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',system-ui,sans-serif; }
+  body { background:#E2E8F0; color:var(--text); display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
+  .deck { width:100%; max-width:960px; background:var(--card); border-radius:12px; box-shadow:0 12px 32px rgba(15,23,42,0.18); overflow:hidden; }
+  .slide { display:none; padding:40px 48px; min-height:520px; flex-direction:column; justify-content:space-between; }
+  .slide.active { display:flex; }
+  .tag { display:inline-block; background:var(--light); color:var(--navy); font-weight:700; font-size:0.78rem; padding:4px 10px; border-radius:20px; letter-spacing:0.5px; text-transform:uppercase; margin-bottom:12px; }
+  h1 { color:var(--navy); font-size:2rem; line-height:1.2; margin-bottom:12px; }
+  h2 { color:var(--navy); font-size:1.55rem; margin-bottom:16px; border-bottom:3px solid var(--navy); padding-bottom:8px; }
+  p, li { font-size:1rem; line-height:1.55; color:var(--text); }
+  ul { margin-left:20px; margin-top:8px; display:flex; flex-direction:column; gap:10px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:18px 0; }
+  .kpi { background:#F8FAFC; border:1px solid var(--border); border-top:4px solid var(--navy); border-radius:8px; padding:16px; text-align:center; }
+  .kpi .lbl { font-size:0.78rem; color:var(--muted); text-transform:uppercase; font-weight:700; }
+  .kpi .val { font-size:1.55rem; font-weight:800; color:var(--navy); margin-top:6px; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:0.9rem; }
+  th { background:var(--navy); color:#fff; padding:10px; text-align:left; }
+  td { border:1px solid var(--border); padding:9px 10px; }
+  tr:nth-child(even) td { background:#F8FAFC; }
+  .badge { background:var(--green-bg); color:var(--green); font-weight:700; padding:3px 8px; border-radius:6px; font-size:0.82rem; }
+  .note { background:#FEFCE8; border-left:4px solid #CA8A04; padding:10px 14px; font-size:0.88rem; margin-top:14px; border-radius:4px; }
+  .controls { background:var(--navy); color:#fff; padding:12px 24px; display:flex; justify-content:space-between; align-items:center; }
+  button { background:#fff; color:var(--navy); border:none; padding:7px 16px; border-radius:6px; font-weight:700; cursor:pointer; }
+  button:disabled { opacity:0.4; cursor:not-allowed; }
+  .footer-meta { font-size:0.82rem; color:var(--muted); margin-top:18px; }
+</style>
+</head>
+<body>
+<div class="deck">
+  <!-- Slide 1 -->
+  <section class="slide active">
+    <div>
+      <span class="tag">Swynex Technologies • Curriculum V2 / Task 04</span>
+      <h1>Quantified Margin-Improvement Recommendations</h1>
+      <p style="font-size:1.1rem;color:var(--muted);margin-bottom:24px;">Simulated Retail Profitability Project | Jan 2026 – May 2026 (USD)</p>
+      <div style="background:var(--light);padding:18px 22px;border-radius:8px;border-left:5px solid var(--navy);">
+        <strong>Business Question:</strong> Which three targeted margin-improvement actions should leadership prioritize first, and what is their illustrative gross profit impact?
+      </div>
+      <ul style="margin-top:18px;">
+        <li><strong>Scope:</strong> 483 validated retail transactions across 4 regions and 4 product categories.</li>
+        <li><strong>Approach:</strong> Separate <em>observed baseline metrics</em> from <em>illustrative scenario estimates</em> with explicit assumptions.</li>
+      </ul>
+    </div>
+    <div class="footer-meta">Presented by Shruti Nimbare • Data Analyst Intern • December 28, 2026</div>
+  </section>
+
+  <!-- Slide 2 -->
+  <section class="slide">
+    <div>
+      <h2>2. Data Preparation &amp; Reconciliation</h2>
+      <p>Applied the Task 01 cleaning rules to <code>retail-sales-raw.csv</code> before running Task 04 scenario modeling:</p>
+      <div class="grid">
+        <div class="kpi"><div class="lbl">Raw Records</div><div class="val">525</div></div>
+        <div class="kpi"><div class="lbl">Exact Dupes Removed</div><div class="val">−25</div></div>
+        <div class="kpi"><div class="lbl">Quarantined</div><div class="val">−17</div></div>
+        <div class="kpi"><div class="lbl">Clean Valid Rows</div><div class="val">483</div></div>
+      </div>
+      <ul>
+        <li>Quarantined records had invalid dates or missing <code>unit_price</code> values.</li>
+        <li>Of the <strong>483</strong> valid transactions, <strong>444</strong> were non-returned (used for sales &amp; cost) and <strong>39</strong> were returned (excluded from sales/cost, counted in return rate).</li>
+        <li>All totals reconcile exactly with Task 02 and Task 03 (<code>$0.00</code> difference).</li>
+      </ul>
+    </div>
+    <div class="footer-meta">Slide 2 of 6 • Original-to-Output Workflow</div>
+  </section>
+
+  <!-- Slide 3 -->
+  <section class="slide">
+    <div>
+      <h2>3. Validated KPIs (Observed Baseline)</h2>
+      <div class="grid">
+        <div class="kpi"><div class="lbl">Net Sales</div><div class="val">$699,180.00</div></div>
+        <div class="kpi"><div class="lbl">Gross Profit</div><div class="val">$244,662.88</div></div>
+        <div class="kpi"><div class="lbl">Gross Margin %</div><div class="val">34.99%</div></div>
+        <div class="kpi"><div class="lbl">Return Rate</div><div class="val">8.07%</div></div>
+      </div>
+      <table>
+        <thead><tr><th>Segment</th><th>Net Sales ($)</th><th>Gross Profit ($)</th><th>Margin %</th><th>Return Rate</th></tr></thead>
+        <tbody>
+          <tr><td>Home (Top Category)</td><td>190,450.00</td><td>68,606.18</td><td>36.02%</td><td>6.40%</td></tr>
+          <tr><td>Electronics</td><td>180,580.00</td><td>64,139.99</td><td>35.52%</td><td>10.08%</td></tr>
+          <tr><td>Office (Lowest Margin)</td><td>172,420.00</td><td>58,465.05</td><td>33.91%</td><td>6.03%</td></tr>
+          <tr><td>Accessories</td><td>155,730.00</td><td>53,451.66</td><td>34.32%</td><td>9.73%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer-meta">Slide 3 of 6 • Currency: USD ($) | Date Range: Jan–May 2026</div>
+  </section>
+
+  <!-- Slide 4 -->
+  <section class="slide">
+    <div>
+      <h2>4. Three Selected Dashboard Findings</h2>
+      <ul>
+        <li><strong>Office margin lag:</strong> <code>Office</code> posted the lowest category margin at <strong>33.91%</strong> on <strong>$172,420.00</strong> Net Sales—2.11 pp behind <code>Home</code> (36.02%). <em>Decision:</em> Audit Office pricing, discounting, and supplier cost.</li>
+        <li><strong>South region underperformance:</strong> <code>South</code> had the lowest Net Sales (<strong>$142,400.00</strong>), lowest margin (<strong>33.57%</strong>), and highest regional return rate (<strong>9.73%</strong>)—2.60 pp below <code>North</code> (36.17%). <em>Decision:</em> Standardize South pricing/shipping practices.</li>
+        <li><strong>Electronics return drag:</strong> <code>Electronics</code> carried the highest category return rate at <strong>10.08%</strong> (13 of 129 transactions; avg non-returned order GP = <strong>$552.93</strong>). <em>Decision:</em> Reduce preventable returns via QA and pre-purchase guidance.</li>
+      </ul>
+    </div>
+    <div class="footer-meta">Slide 4 of 6 • Observed Findings Only</div>
+  </section>
+
+  <!-- Slide 5 -->
+  <section class="slide">
+    <div>
+      <h2>5. Ranked Recommendations &amp; Scenario Estimates</h2>
+      <table>
+        <thead><tr><th>Rank</th><th>Proposal</th><th>Explicit Assumption (Illustrative)</th><th>Est. 5-Mo GP Impact</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1</strong></td><td>Office Pricing &amp; Cost Audit</td><td>+2.0 pp margin on $172,420.00 NS (volume constant)</td><td><span class="badge">+$3,448.40</span></td></tr>
+          <tr><td><strong>2</strong></td><td>South Region Margin Recovery</td><td>+2.0 pp margin on $142,400.00 NS (volume constant)</td><td><span class="badge">+$2,848.00</span></td></tr>
+          <tr><td><strong>3</strong></td><td>Electronics Return Reduction</td><td>Cut returns 10.08% → ~7.0% (4 orders × $552.93 avg GP)</td><td><span class="badge">+$2,211.72</span></td></tr>
+        </tbody>
+      </table>
+      <div class="note">
+        <strong>Important:</strong> These are <em>illustrative scenario estimates</em>, not guarantees. Simple additive sum is <strong>+$8,508.12</strong>; actual combined impact would likely be lower due to overlap between <code>Office</code> and <code>South</code> transactions.
+      </div>
+    </div>
+    <div class="footer-meta">Slide 5 of 6 • Observed Baseline vs. Scenario Estimates</div>
+  </section>
+
+  <!-- Slide 6 -->
+  <section class="slide">
+    <div>
+      <h2>6. Limitations, Validation &amp; Next Steps</h2>
+      <ul>
+        <li><strong>Validation (3/3 PASS):</strong> <code>T01</code> Normal input reconciles to $699,180.00 NS; <code>T02</code> Empty input returns <code>N/A</code> safely; <code>T03</code> Negative quantity (-5) triggers <code>ValueError</code>.</li>
+        <li><strong>Limitations:</strong> Fictional 5-month synthetic dataset; price elasticity, seasonality, and customer churn are not modeled.</li>
+        <li><strong>Next Steps:</strong> (1) Pilot 30-day Office SKU/cost audit; (2) Investigate root causes of the 13 Electronics returns; (3) Re-measure South margin after controlling for product mix.</li>
+      </ul>
+    </div>
+    <div class="footer-meta">Slide 6 of 6 • Thank You — Swynex Data Analyst Internship</div>
+  </section>
+
+  <div class="controls">
+    <button id="prevBtn">← Previous</button>
+    <span id="counter">Slide 1 / 6</span>
+    <button id="nextBtn">Next →</button>
+  </div>
+</div>
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let i = 0;
+  function show(n) {
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === n));
+    document.getElementById('counter').textContent = `Slide ${n + 1} / ${slides.length}`;
+    document.getElementById('prevBtn').disabled = n === 0;
+    document.getElementById('nextBtn').disabled = n === slides.length - 1;
+  }
+  document.getElementById('prevBtn').onclick = () => { if (i > 0) show(--i); };
+  document.getElementById('nextBtn').onclick = () => { if (i < slides.length - 1) show(++i); };
+  show(0);
+</script>
+</body>
+</html>
